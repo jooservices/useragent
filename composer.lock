@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "5708e6956b328a27eb8d117faa035d30",
+    "content-hash": "0a3090b1baf729a7d96451a5140848a6",
     "packages": [
         {
             "name": "jooservices/dto",

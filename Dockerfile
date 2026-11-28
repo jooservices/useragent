@@ -1,8 +1,8 @@
 FROM php:8.5-cli-bookworm
 
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends git unzip libicu-dev libzip-dev $PHPIZE_DEPS \
-    && docker-php-ext-install -j$(nproc) intl \
+    && apt-get install -y --no-install-recommends git unzip libicu-dev libzip-dev libonig-dev $PHPIZE_DEPS \
+    && docker-php-ext-install -j$(nproc) intl mbstring \
     && pecl install pcov \
     && docker-php-ext-enable pcov \
     && apt-get purge -y --auto-remove $PHPIZE_DEPS \

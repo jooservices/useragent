@@ -21,7 +21,7 @@ PHP 8.5+ deterministic generator of coherent synthetic browser User-Agent profil
 
 - PHP `>= 8.5`
 - `ext-json`
-- `jooservices/dto ^3.0`
+- `jooservices/dto ^3.0 || ^4.0` (DTO v4 requires `ext-mbstring`)
 
 ## Installation
 

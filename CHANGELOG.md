@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+- Support `jooservices/dto` v4 alongside v3; install `ext-mbstring` when using DTO v4.
+- Refresh the locked dependencies with patched releases; Composer audit reports no advisories.
+
 ## [4.0.0] - 2026-09-09
 
 - Rebuild generation around coherent, checksummed dataset profiles.
