@@ -7,12 +7,13 @@ namespace JOOservices\UserAgent\Core;
 use JOOservices\UserAgent\Contract\RandomSource;
 use JOOservices\UserAgent\Contract\SelectionPolicy;
 use JOOservices\UserAgent\Exceptions\InvalidRequestException;
+use Override;
 
 final class RoundRobinPolicy implements SelectionPolicy
 {
     private int $next = 0;
 
-    #[\Override]
+    #[Override]
     public function selectIndex(array $candidates, RandomSource $random): int
     {
         if ($candidates === []) {
