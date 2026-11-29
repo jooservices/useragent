@@ -6,10 +6,11 @@ namespace JOOservices\UserAgent\Dataset;
 
 use JOOservices\UserAgent\Contract\DatasetRepository;
 use JOOservices\UserAgent\Exceptions\InvalidDatasetException;
+use Override;
 
 final class BundledDatasetRepository implements DatasetRepository
 {
-    #[\Override]
+    #[Override]
     public function load(): Dataset
     {
         $directory = realpath(__DIR__ . '/../../resources/dataset/bundled');

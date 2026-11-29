@@ -6,6 +6,7 @@ namespace JOOservices\UserAgent\History;
 
 use JOOservices\UserAgent\Contract\HistoryStore;
 use JOOservices\UserAgent\Exceptions\InvalidRequestException;
+use Override;
 
 final class InMemoryHistoryStore implements HistoryStore
 {
@@ -19,13 +20,13 @@ final class InMemoryHistoryStore implements HistoryStore
         }
     }
 
-    #[\Override]
+    #[Override]
     public function contains(string $userAgent): bool
     {
         return in_array($userAgent, $this->entries, true);
     }
 
-    #[\Override]
+    #[Override]
     public function add(string $userAgent): void
     {
         $index = array_search($userAgent, $this->entries, true);
@@ -38,13 +39,13 @@ final class InMemoryHistoryStore implements HistoryStore
         }
     }
 
-    #[\Override]
+    #[Override]
     public function size(): int
     {
         return count($this->entries);
     }
 
-    #[\Override]
+    #[Override]
     public function clear(): void
     {
         $this->entries = [];

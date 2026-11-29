@@ -15,6 +15,7 @@ use JOOservices\UserAgent\Domain\UniquePolicy;
 use JOOservices\UserAgent\Exceptions\IncompatibleRequestException;
 use JOOservices\UserAgent\Exceptions\InvalidRequestException;
 use JOOservices\UserAgent\Exceptions\UniqueGenerationExhausted;
+use JOOservices\UserAgent\GeneratorConfig;
 use JOOservices\UserAgent\Tests\Support\FixtureDataset;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
@@ -146,6 +147,16 @@ final class GeneratorTest extends TestCase
             self::assertSame(1, $exception->produced);
             self::assertSame(50, $exception->attempts);
         }
+    }
+
+    #[Test]
+    public function test_BATCH_U02_uniqueness_survives_a_small_history_window(): void
+    {
+        $generator = FixtureDataset::generator(new GeneratorConfig(historySize: 1));
+        $batch = $generator->generateMany(new GenerationRequest(selection: SelectionPolicyId::RoundRobin, seed: 1), 5);
+
+        self::assertCount(5, $batch->userAgents());
+        self::assertCount(5, array_unique($batch->userAgents()));
     }
 
     #[Test]
