@@ -50,7 +50,7 @@ you need HTTP requests; client `^4.6` supports DTO v3 and v4, as does this
 package. The packages have independent version numbers.
 
 ```php
-use JOOservices\Client\ClientBuilder;
+use JOOservices\Client\Client\ClientBuilder;
 use JOOservices\UserAgent\Generator;
 
 $pool = Generator::create()->builder()->seed(42)->generatePool(10);
