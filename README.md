@@ -26,7 +26,7 @@ PHP 8.5+ deterministic generator of coherent synthetic browser User-Agent profil
 ## Installation
 
 ```bash
-composer require jooservices/useragent:^4.0
+composer require jooservices/useragent:^4.1
 ```
 
 ## Quick start
