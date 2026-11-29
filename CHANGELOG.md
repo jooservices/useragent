@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [4.1.0] - 2026-11-29
+
 - Support `jooservices/dto` v4 alongside v3; install `ext-mbstring` when using DTO v4.
 - Lock the official DTO v4.0.0 release, upgrade PHPMD to v3, and refresh other
   dependencies to their latest compatible releases; Composer audit reports no advisories.
