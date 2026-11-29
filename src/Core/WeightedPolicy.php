@@ -7,10 +7,11 @@ namespace JOOservices\UserAgent\Core;
 use JOOservices\UserAgent\Contract\RandomSource;
 use JOOservices\UserAgent\Contract\SelectionPolicy;
 use JOOservices\UserAgent\Exceptions\InvalidRequestException;
+use Override;
 
 final class WeightedPolicy implements SelectionPolicy
 {
-    #[\Override]
+    #[Override]
     public function selectIndex(array $candidates, RandomSource $random): int
     {
         if ($candidates === []) {

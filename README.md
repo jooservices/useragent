@@ -21,7 +21,7 @@ PHP 8.5+ deterministic generator of coherent synthetic browser User-Agent profil
 
 - PHP `>= 8.5`
 - `ext-json`
-- `jooservices/dto ^3.0 || ^4.0` (DTO v4 requires `ext-mbstring`)
+- `jooservices/dto ^3.0 || ^4.0` (DTO v4 also requires `ext-mbstring`)
 
 ## Installation
 
@@ -42,6 +42,35 @@ $pool = $generator->builder()
     ->seed(42)
     ->generatePool(10);
 ```
+
+## Using the pool with jooservices/client
+
+`jooservices/client` does not depend on this package. Install it separately when
+you need HTTP requests; client `^4.6` supports DTO v3 and v4, as does this
+package. The packages have independent version numbers.
+
+```php
+use JOOservices\Client\ClientBuilder;
+use JOOservices\UserAgent\Generator;
+
+$pool = Generator::create()->builder()->seed(42)->generatePool(10);
+$client = ClientBuilder::create()->withRotatingUserAgent($pool)->build();
+```
+
+The seed makes pool generation repeatable. The client picks a member of the
+pool independently for each request; that choice is not seeded by this package.
+
+## Command line
+
+```bash
+vendor/bin/useragent --help
+vendor/bin/useragent --browser=chrome --os=windows --seed=42
+vendor/bin/useragent --count=10 --format=ndjson --seed=42
+```
+
+The CLI writes User-Agent strings as text, or complete generation results as
+JSON or NDJSON. Invalid options exit with status 2; generation errors exit with
+status 1.
 
 ## Design notes
 

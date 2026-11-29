@@ -4,7 +4,7 @@ All workflows run on GitHub-hosted `ubuntu-latest` runners. PHP commands use the
 
 | Workflow | Trigger | Purpose |
 | --- | --- | --- |
-| CI | Pull requests to `master` or `develop` | Composer validation, lint, tests, coverage, audit, and final quality gate |
+| CI | Pull requests to `master` or `develop` | Composer validation, lint, tests, coverage, audit, DTO v3 compatibility, and final quality gate |
 | CI post-merge | Push to `master` or `develop` | Validate the merged code with the local CI command |
 | Commitlint | Pull request activity | Validate all commit messages |
 | Semantic PR Title | Pull request activity | Validate Conventional Commit-shaped PR titles |
@@ -14,5 +14,9 @@ All workflows run on GitHub-hosted `ubuntu-latest` runners. PHP commands use the
 | Release | Version tags | Verify the tag is on `master`, run the quality gate, create GitHub Release notes |
 
 `scorecard.yml` runs on Push to `develop`, weekly, and manual dispatch.
+
+The main CI job installs the locked DTO v4 release. A separate job resolves
+DTO v3 and runs the test suite so the declared dual-version constraint stays
+verified.
 
 Branch protection is configured after green checks have established their names. No workflow uses self-hosted runners.

@@ -9,6 +9,7 @@ use JOOservices\UserAgent\Exceptions\InvalidRequestException;
 use Random\Engine\Mt19937;
 use Random\IntervalBoundary;
 use Random\Randomizer;
+use Override;
 
 final class MtRandomSource implements RandomSource
 {
@@ -21,19 +22,19 @@ final class MtRandomSource implements RandomSource
         return new self(new Randomizer(new Mt19937($seed)));
     }
 
-    #[\Override]
+    #[Override]
     public function int(int $min, int $max): int
     {
         return $this->randomizer->getInt($min, $max);
     }
 
-    #[\Override]
+    #[Override]
     public function float(): float
     {
         return $this->randomizer->getFloat(0.0, 1.0, IntervalBoundary::ClosedOpen);
     }
 
-    #[\Override]
+    #[Override]
     public function key(array $items): int | string
     {
         if ($items === []) {
@@ -44,7 +45,7 @@ final class MtRandomSource implements RandomSource
         return $keys[$this->int(0, count($keys) - 1)];
     }
 
-    #[\Override]
+    #[Override]
     public function weighted(array $items, array $weights): mixed
     {
         if ($items === [] || array_keys($items) !== array_keys($weights)) {

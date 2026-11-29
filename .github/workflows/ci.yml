@@ -32,9 +32,25 @@ jobs:
       - name: Audit dependencies
         run: docker compose run --rm php composer audit
 
+  dto-v3-compatibility:
+    name: DTO v3 compatibility
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build tooling image
+        run: docker compose build php
+      - name: Install dependencies with DTO v3
+        run: docker compose run --rm php composer require 'jooservices/dto:^3.0' --with-all-dependencies --no-interaction --prefer-dist --no-scripts
+      - name: Run tests with DTO v3
+        run: docker compose run --rm php composer test
+
   quality-gate:
     name: Quality gate
-    needs: quality
+    needs: [quality, dto-v3-compatibility]
     runs-on: ubuntu-latest
     steps:
       - run: true
